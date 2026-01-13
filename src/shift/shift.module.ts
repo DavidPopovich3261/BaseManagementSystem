@@ -3,12 +3,12 @@ import { SequelizeModule } from '@nestjs/sequelize';
 import { Shifts } from './shift.entity';
 import { ShiftService } from './shift.service';
 import { ShiftController } from './shift.controller';
-import { UsersService } from 'src/users/users.service';
+import { UsersModule } from 'src/users/users.module';
 
 
 @Module({
-  imports: [SequelizeModule.forFeature([Shifts])],
-  providers: [ShiftService,UsersService],
-  controllers: [ShiftController,UsersService]
+  imports: [SequelizeModule.forFeature([Shifts]),UsersModule],
+  providers: [ShiftService],
+  controllers: [ShiftController]
 })
 export class ShiftModule {}

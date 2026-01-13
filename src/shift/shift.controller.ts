@@ -18,11 +18,12 @@ export class ShiftController {
         private shiftService: ShiftService
     ) { }
 
-    @UseGuards(Commander)
+    @UseGuards(AuthGuard)
     @Get('findmyshift')
     findmyshift(@Request()req){
         return this.shiftService.findjoin(req.user.username)
     }
+
     @UseGuards(Commander)
     @Get('getalljoins')
     getalljoins(){

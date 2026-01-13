@@ -19,6 +19,6 @@ export class UsersService {
     }
 
     async findall(){
-        return await this,this.userModel.findAll()
+        return await this.userModel.findAll()
     }
 }
