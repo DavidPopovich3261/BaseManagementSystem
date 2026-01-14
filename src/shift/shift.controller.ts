@@ -11,6 +11,7 @@ import {
 } from '@nestjs/common';
 import { ShiftService } from './shift.service';
 import { AuthGuard, Commander } from 'src/auth/auth.guard';
+import { Shift } from './shift.DTO';
 
 @Controller('shift')
 export class ShiftController {
@@ -20,25 +21,31 @@ export class ShiftController {
 
     @UseGuards(AuthGuard)
     @Get('findmyshift')
-    findmyshift(@Request()req){
-        return this.shiftService.findjoin(req.user.username)
+    async findmyshift(@Request() req) {
+        return await this.shiftService.findjoin(req.user.username)
     }
 
     @UseGuards(Commander)
     @Get('getalljoins')
-    getalljoins(){
-        return this.shiftService.findalljoin()
+    async getalljoins() {
+        return await this.shiftService.findalljoin()
     }
     @UseGuards(Commander)
     @Post('getjoinbyname')
-    getjoinbyname(@Body() body) {
-        return this.shiftService.findjoin(body.findjoinbyname)
+    async getjoinbyname(@Body() body) {
+        return await this.shiftService.findjoin(body.findjoinbyname)
     }
 
     @UseGuards(Commander)
     @Post('createshift')
-    createshift(@Body() body) {
-        return this.shiftService.createshift(body.shift, body.soldier)
+    async createshift(@Body(ValidationPipe) shift: Shift) {
+        return await this.shiftService.createshift(shift)
     }
+    @UseGuards(Commander)
+    @Post('createjoin')
+    async createjoin(@Body()body){
+        return await this.shiftService.createjoin(body.shiftid,body.soldiername)
+    }
+
 
 }

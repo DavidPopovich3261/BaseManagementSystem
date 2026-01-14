@@ -1,13 +1,16 @@
+import { Transform } from "class-transformer";
 import { IsString, IsDate } from "class-validator";
 
 export class Shift {
     @IsDate()
-    startTime:Date
+    @Transform(({ value }) => new Date(value))
+    startTime: Date
 
     @IsDate()
-    endTime:Date
+    @Transform(({ value }) => new Date(value))
+    endTime: Date
 
     @IsString()
-    location:string
+    location: string
 
 }

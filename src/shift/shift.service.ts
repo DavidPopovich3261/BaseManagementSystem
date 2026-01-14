@@ -26,19 +26,22 @@ export class ShiftService {
     }
 
     async findalljoin() {
-        return await this.injectshift.findAll({include: ['Users'],});
+        return await this.injectshift.findAll({ include: ['Users'], });
     }
 
-    async createshift(shift: Shift, username: string) {
-        const Soldier = await this.usersService.findOne(username)
-        if (Soldier instanceof User) {
-            const newshift = await this.injectshift.create<Shifts>({ startTime: shift.startTime, endTime: shift.endTime, location: shift.location })
-            await newshift.$add('Users', Soldier.id)
-            return await Soldier.$get('shifts')
-        }
+    async createshift(shift: Shift) {
+        return await this.injectshift.create<Shifts>({ startTime: shift.startTime, endTime: shift.endTime, location: shift.location })
     }
 
     async findall() {
         return await this.injectshift.findAll()
     }
+
+    async createjoin(shiftid:string,soldiername:string){
+        const soldier = await this.usersService.findOne(soldiername)
+        if(soldier instanceof User){
+            return await soldier.$add('shifts',shiftid)
+        }
+    }
+
 }
